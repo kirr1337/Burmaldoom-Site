@@ -1,16 +1,5 @@
 <!DOCTYPE html>
-<!--
-  BURMALDOOM — лендинг.
-  Разметка двуязычная: у каждого текста есть <span data-lang="ru"> и <span data-lang="en">.
-  Переключение — в app.js (кнопка RU/EN в шапке), выбор запоминается в localStorage.
 
-  ЧТО ЗАМЕНИТЬ ПЕРЕД ПУБЛИКАЦИЕЙ (всё помечено в файле словом ЗАМЕНИТЬ):
-    1. <link rel="canonical">, og:url, og:image — адрес сайта (по умолчанию
-       https://kirr1337.github.io/burmaldoom-site/).
-    2. Кнопку "Скачать" (#download) — ссылка на zip, когда он будет выложен.
-    3. Ссылки Boosty / Discord / Telegram.
-    4. Скриншоты в папке img/ — на свежие кадры из игры.
--->
 <html lang="ru" data-lang="ru">
 <head>
 <meta charset="utf-8">
@@ -39,15 +28,15 @@
 <meta name="twitter:description" content="ПвП-арена на своём движке: динамическое солнце, карты на Lua, сервер до 32 игроков.">
 <meta name="twitter:image" content="https://kirr1337.github.io/burmaldoom-site/img/og.jpg">
 
-<link rel="icon" href="img/favicon.png" sizes="64x64">
-<link rel="apple-touch-icon" href="img/hruak1 (1).png">
+<link rel="icon" href="img/hruak.png" sizes="64x64">
+<link rel="hruak.png" href="img/hruak.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="topbar">
   <a class="brand" href="#top" aria-label="BURMALDOOM">
-    <img src="img/favicon.png" alt="" width="28" height="28">
+    <img src="img/hruak.png" alt="" width="28" height="28">
     <span>BURMALDOOM</span>
   </a>
 
@@ -101,37 +90,31 @@
 
     <div class="cards">
       <article class="card">
-        <div class="card-icon" aria-hidden="true"></div>
         <h3><span data-lang="ru">Живой свет</span><span data-lang="en">Living light</span></h3>
         <p><span data-lang="ru">Солнце можно двигать и раскручивать скриптом — тени пересчитываются в реальном времени. Четыре источника света, вспышки от выстрелов, туман.</span><span data-lang="en">The sun can be moved and spun from a script — shadows update in real time. Four light slots, muzzle flashes, distance fog.</span></p>
       </article>
 
       <article class="card">
-        <div class="card-icon" aria-hidden="true"></div>
         <h3><span data-lang="ru">Карты на Lua</span><span data-lang="en">Maps in Lua</span></h3>
         <p><span data-lang="ru">У каждой карты свои клиентские и серверные скрипты: триггер-зоны, музыка, события раунда, движение объектов. Карту можно собрать в Blender и оживить скриптом.</span><span data-lang="en">Every map ships client and server scripts: trigger zones, music, round events, moving props. Build a map in Blender and bring it to life with a script.</span></p>
       </article>
 
       <article class="card">
-        <div class="card-icon" aria-hidden="true"></div>
         <h3><span data-lang="ru">Четыре ствола</span><span data-lang="en">Four weapons</span></h3>
         <p><span data-lang="ru">Дробовик, пистолет, АК-47 и SG-19. У каждого свой разброс, отдача, скорострельность и звук, а траектории лучей совпадают с тем, что считает сервер.</span><span data-lang="en">Shotgun, pistol, AK-47 and SG-19 — each with its own spread, recoil, fire rate and sound. Client tracers match the rays the server actually verifies.</span></p>
       </article>
 
       <article class="card">
-        <div class="card-icon" aria-hidden="true"></div>
         <h3><span data-lang="ru">Свой сервер</span><span data-lang="en">Your own server</span></h3>
         <p><span data-lang="ru">Один бинарник, порт UDP 7777, до 32 игроков, ротация карт по таймеру. Поднимается на VPS за минуту — инструкция ниже.</span><span data-lang="en">A single binary, UDP port 7777, up to 32 players, timed map rotation. Deploys to a VPS in about a minute — see below.</span></p>
       </article>
 
       <article class="card">
-        <div class="card-icon" aria-hidden="true"></div>
         <h3><span data-lang="ru">Три системы</span><span data-lang="en">Three systems</span></h3>
         <p><span data-lang="ru">Windows, Linux и macOS. Сборка без установщика: распаковал и запустил. Настройки хранятся в домашней папке, а не рядом с exe.</span><span data-lang="en">Windows, Linux and macOS. No installer: unzip and run. Settings live in your home folder, not next to the executable.</span></p>
       </article>
 
       <article class="card">
-        <div class="card-icon" aria-hidden="true"></div>
         <h3><span data-lang="ru">Cel-shading</span><span data-lang="en">Cel shading</span></h3>
         <p><span data-lang="ru">Свой шейдер с обводкой контуров, постеризованным освещением и постобработкой — виньетка, зерно, свечение. Всё можно выключить в меню.</span><span data-lang="en">A custom shader with outline strokes, posterised lighting and post effects — vignette, grain, bloom. Everything can be switched off in the menu.</span></p>
       </article>
@@ -149,16 +132,16 @@
 
     <div class="gallery">
       <figure>
-        <img src="img/teapot_map.jpg" alt="Арена Teapot" loading="lazy" width="900" height="760">
-        <figcaption><span data-lang="ru">Арена Teapot</span><span data-lang="en">Teapot arena</span></figcaption>
+        <img src="img/servers.png" alt="Server menu" loading="lazy" width="900" height="760">
+        <figcaption><span data-lang="ru">Меню с серверами</span><span data-lang="en">Servers menu</span></figcaption>
       </figure>
       <figure>
-        <img src="img/teapot_map_close.jpg" alt="Вид на центр арены" loading="lazy" width="900" height="760">
-        <figcaption><span data-lang="ru">Центр карты</span><span data-lang="en">Map centre</span></figcaption>
+        <img src="img/ingame.png" alt="In game" loading="lazy" width="900" height="760">
+        <figcaption><span data-lang="ru">В игре</span><span data-lang="en">In game</span></figcaption>
       </figure>
       <figure>
-        <img src="img/teapot_model.jpg" alt="Модель чайника" loading="lazy" width="900" height="760">
-        <figcaption><span data-lang="ru">Реквизит</span><span data-lang="en">Props</span></figcaption>
+        <img src="img/teapot_model.jpg" alt="Teapot model" loading="lazy" width="900" height="760">
+        <figcaption><span data-lang="ru">чайник (лол)</span><span data-lang="en">teapot (lol)</span></figcaption>
       </figure>
     </div>
 
