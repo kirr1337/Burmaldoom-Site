@@ -106,8 +106,6 @@ html[data-lang="en"] [data-lang="ru"] { display: none !important; }
   justify-content: center;
   gap: 8px;
   padding: 12px 20px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
   background: var(--panel-2);
   color: var(--text);
   font: inherit;
@@ -147,7 +145,6 @@ html[data-lang="en"] [data-lang="ru"] { display: none !important; }
   background: transparent;
   border: 1px solid var(--line);
   color: var(--muted);
-  border-radius: 999px;
   padding: 9px 14px;
   font: inherit;
   font-size: 14px;
@@ -268,7 +265,6 @@ html[data-lang="en"] [data-lang="ru"] { display: none !important; }
   width: 42px;
   height: 42px;
   margin-bottom: 16px;
-  border-radius: 12px;
   background: var(--accent-soft);
   border: 1px solid rgba(242, 179, 61, 0.28);
   font-size: 20px;
@@ -293,7 +289,6 @@ figure {
   margin: 0;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
   overflow: hidden;
 }
 figure img {
@@ -322,8 +317,6 @@ figure.video video { width: 100%; display: block; }
 
 .specs-table {
   background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
   padding: 22px 22px 8px;
 }
 .specs-table h3 {
@@ -364,8 +357,6 @@ table th {
   position: relative;
   padding: 26px 24px 24px 68px;
   background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
 }
 .steps li::before {
   content: counter(step);
@@ -376,7 +367,6 @@ table th {
   height: 32px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
   background: var(--accent);
   color: #17130a;
   font-weight: 800;
@@ -400,9 +390,6 @@ pre {
   margin: 0 0 26px;
   padding: 18px 20px;
   background: #0d1219;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  border-radius: 12px;
   overflow-x: auto;
 }
 pre code {
