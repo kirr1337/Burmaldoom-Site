@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kirr1337.github.io/burmaldoom-site/sitemap.xml

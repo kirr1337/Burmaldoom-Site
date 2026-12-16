@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<!--
+  BURMALDOOM — лендинг.
+  Разметка двуязычная: у каждого текста есть <span data-lang="ru"> и <span data-lang="en">.
+  Переключение — в app.js (кнопка RU/EN в шапке), выбор запоминается в localStorage.
+
+  ЧТО ЗАМЕНИТЬ ПЕРЕД ПУБЛИКАЦИЕЙ (всё помечено в файле словом ЗАМЕНИТЬ):
+    1. <link rel="canonical">, og:url, og:image — адрес сайта (по умолчанию
+       https://kirr1337.github.io/burmaldoom-site/).
+    2. Кнопку "Скачать" (#download) — ссылка на zip, когда он будет выложен.
+    3. Ссылки Boosty / Discord / Telegram.
+    4. Скриншоты в папке img/ — на свежие кадры из игры.
+-->
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BURMALDOOM — ПвП-шутер с динамическим светом</title>
+<meta name="description" content="BURMALDOOM — бесплатный ПвП-шутер на своём движке: динамическое солнце и тени, карты на Lua, сервер до 32 игроков. Windows, Linux, macOS.">
+<meta name="theme-color" content="#0e1117">
+<meta name="author" content="KIR">
+<meta name="robots" content="index, follow">
+
+<!-- ЗАМЕНИТЬ: адрес сайта -->
+<link rel="canonical" href="https://kirr1337.github.io/burmaldoom-site/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BURMALDOOM">
+<meta property="og:title" content="BURMALDOOM — ПвП-шутер с динамическим светом">
+<meta property="og:description" content="ПвП-арена на своём движке: динамическое солнце, карты на Lua, сервер до 32 игроков. Бесплатно, без установки.">
+<meta property="og:url" content="https://kirr1337.github.io/burmaldoom-site/">
+<meta property="og:image" content="https://kirr1337.github.io/burmaldoom-site/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BURMALDOOM — ПвП-шутер с динамическим светом">
+<meta name="twitter:description" content="ПвП-арена на своём движке: динамическое солнце, карты на Lua, сервер до 32 игроков.">
+<meta name="twitter:image" content="https://kirr1337.github.io/burmaldoom-site/img/og.jpg">
+
+<link rel="icon" href="img/favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="BURMALDOOM">
+    <img src="img/favicon.png" alt="" width="28" height="28">
+    <span>BURMALDOOM</span>
+  </a>
+
+  <nav class="nav" aria-label="Основная навигация">
+    <a href="#features"><span data-lang="ru">Возможности</span><span data-lang="en">Features</span></a>
+    <a href="#shots"><span data-lang="ru">Скриншоты</span><span data-lang="en">Screenshots</span></a>
+    <a href="#specs"><span data-lang="ru">Требования</span><span data-lang="en">Requirements</span></a>
+    <a href="#howto"><span data-lang="ru">Как играть</span><span data-lang="en">How to play</span></a>
+    <a href="#server"><span data-lang="ru">Свой сервер</span><span data-lang="en">Host a server</span></a>
+  </nav>
+
+  <div class="topbar-actions">
+    <button id="lang-switch" class="ghost" type="button" aria-label="Switch language">EN</button>
+    <a class="btn btn-small btn-primary" href="#download">
+      <span data-lang="ru">Скачать</span><span data-lang="en">Download</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <h1 class="hero-logo">
+        <img src="img/logo.png" alt="BURMALDOOM" width="1400" height="201">
+      </h1>
+      <p class="hero-tagline">
+        <span data-lang="ru">ПвП-арена на своём движке: динамическое солнце и тени, карты на Lua, сервер до 32 игроков.</span>
+        <span data-lang="en">A PvP arena on a custom engine: moving sun and real-time shadows, maps scripted in Lua, servers up to 32 players.</span>
+      </p>
+      <div class="hero-buttons">
+        <a class="btn btn-primary btn-lg" href="#download">
+          <span data-lang="ru">Скачать сборку 1.0.0</span><span data-lang="en">Download build 1.0.0</span>
+        </a>
+        <a class="btn btn-lg" href="#howto">
+          <span data-lang="ru">Как играть</span><span data-lang="en">How to play</span>
+        </a>
+      </div>
+      <p class="hero-meta">
+        <span data-lang="ru">Windows · Linux · macOS · 22 МБ · без установки · бесплатно</span>
+        <span data-lang="en">Windows · Linux · macOS · 22 MB · no installer · free</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features" class="section">
+    <h2><span data-lang="ru">Что внутри</span><span data-lang="en">What's inside</span></h2>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">☀</div>
+        <h3><span data-lang="ru">Живой свет</span><span data-lang="en">Living light</span></h3>
+        <p><span data-lang="ru">Солнце можно двигать и раскручивать скриптом — тени пересчитываются в реальном времени. Четыре источника света, вспышки от выстрелов, туман.</span><span data-lang="en">The sun can be moved and spun from a script — shadows update in real time. Four light slots, muzzle flashes, distance fog.</span></p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">⌨</div>
+        <h3><span data-lang="ru">Карты на Lua</span><span data-lang="en">Maps in Lua</span></h3>
+        <p><span data-lang="ru">У каждой карты свои клиентские и серверные скрипты: триггер-зоны, музыка, события раунда, движение объектов. Карту можно собрать в Blender и оживить скриптом.</span><span data-lang="en">Every map ships client and server scripts: trigger zones, music, round events, moving props. Build a map in Blender and bring it to life with a script.</span></p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">🔫</div>
+        <h3><span data-lang="ru">Четыре ствола</span><span data-lang="en">Four weapons</span></h3>
+        <p><span data-lang="ru">Дробовик, пистолет, АК-47 и SG-19. У каждого свой разброс, отдача, скорострельность и звук, а траектории лучей совпадают с тем, что считает сервер.</span><span data-lang="en">Shotgun, pistol, AK-47 and SG-19 — each with its own spread, recoil, fire rate and sound. Client tracers match the rays the server actually verifies.</span></p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">🛠</div>
+        <h3><span data-lang="ru">Свой сервер</span><span data-lang="en">Your own server</span></h3>
+        <p><span data-lang="ru">Один бинарник, порт UDP 7777, до 32 игроков, ротация карт по таймеру. Поднимается на VPS за минуту — инструкция ниже.</span><span data-lang="en">A single binary, UDP port 7777, up to 32 players, timed map rotation. Deploys to a VPS in about a minute — see below.</span></p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">🖥</div>
+        <h3><span data-lang="ru">Три системы</span><span data-lang="en">Three systems</span></h3>
+        <p><span data-lang="ru">Windows, Linux и macOS. Сборка без установщика: распаковал и запустил. Настройки хранятся в домашней папке, а не рядом с exe.</span><span data-lang="en">Windows, Linux and macOS. No installer: unzip and run. Settings live in your home folder, not next to the executable.</span></p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">🎨</div>
+        <h3><span data-lang="ru">Cel-shading</span><span data-lang="en">Cel shading</span></h3>
+        <p><span data-lang="ru">Свой шейдер с обводкой контуров, постеризованным освещением и постобработкой — виньетка, зерно, свечение. Всё можно выключить в меню.</span><span data-lang="en">A custom shader with outline strokes, posterised lighting and post effects — vignette, grain, bloom. Everything can be switched off in the menu.</span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= SCREENSHOTS ================= -->
+  <!-- ЗАМЕНИТЬ: положите в img/ свежие кадры (1600px по ширине, jpg q85) и поправьте src/alt -->
+  <section id="shots" class="section section-tight">
+    <h2><span data-lang="ru">Скриншоты</span><span data-lang="en">Screenshots</span></h2>
+    <p class="section-lead">
+      <span data-lang="ru">Карта Teapot: гигантские чайники, бетонные блоки и обелиск с красной лампой наверху.</span>
+      <span data-lang="en">The Teapot map: oversized teapots, concrete blocks and an obelisk with a red light on top.</span>
+    </p>
+
+    <div class="gallery">
+      <figure>
+        <img src="img/teapot_map.jpg" alt="Арена Teapot" loading="lazy" width="900" height="760">
+        <figcaption><span data-lang="ru">Арена Teapot</span><span data-lang="en">Teapot arena</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/teapot_map_close.jpg" alt="Вид на центр арены" loading="lazy" width="900" height="760">
+        <figcaption><span data-lang="ru">Центр карты</span><span data-lang="en">Map centre</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/teapot_model.jpg" alt="Модель чайника" loading="lazy" width="900" height="760">
+        <figcaption><span data-lang="ru">Реквизит</span><span data-lang="en">Props</span></figcaption>
+      </figure>
+    </div>
+
+    <!--
+      Когда появится видео: скопируйте media/gameplay.mp4 рядом с index.html и раскомментируйте.
+      <figure class="video">
+        <video controls preload="metadata" poster="img/hero.jpg">
+          <source src="media/gameplay.mp4" type="video/mp4">
+        </video>
+        <figcaption>Геймплей</figcaption>
+      </figure>
+    -->
+  </section>
+
+  <!-- ================= SPECS ================= -->
+  <section id="specs" class="section">
+    <h2><span data-lang="ru">Системные требования</span><span data-lang="en">System requirements</span></h2>
+
+    <div class="specs">
+      <div class="specs-table">
+        <h3><span data-lang="ru">Клиент</span><span data-lang="en">Client</span></h3>
+        <table>
+          <tbody>
+            <tr><th><span data-lang="ru">ОС</span><span data-lang="en">OS</span></th>
+                <td>Windows 10+, Linux (glibc 2.36+), macOS 11+</td></tr>
+            <tr><th><span data-lang="ru">Процессор</span><span data-lang="en">CPU</span></th>
+                <td><span data-lang="ru">2 ядра x64</span><span data-lang="en">2 cores, x64</span></td></tr>
+            <tr><th><span data-lang="ru">Память</span><span data-lang="en">RAM</span></th>
+                <td><span data-lang="ru">2 ГБ (рекомендуется 8 ГБ)</span><span data-lang="en">2 GB (8 GB recommended)</span></td></tr>
+            <tr><th><span data-lang="ru">Видео</span><span data-lang="en">GPU</span></th>
+                <td>OpenGL 3.3 core, <span data-lang="ru">256 МБ VRAM (реком. 1 ГБ)</span><span data-lang="en">256 MB VRAM (1 GB recommended)</span></td></tr>
+            <tr><th><span data-lang="ru">Диск</span><span data-lang="en">Disk</span></th>
+                <td><span data-lang="ru">150 МБ</span><span data-lang="en">150 MB</span></td></tr>
+            <tr><th><span data-lang="ru">Экран</span><span data-lang="en">Display</span></th>
+                <td>1280×720</td></tr>
+            <tr><th><span data-lang="ru">Сеть</span><span data-lang="en">Network</span></th>
+                <td><span data-lang="ru">UDP; для игры по интернету ≈ 0.7 Мбит/с</span><span data-lang="en">UDP; about 0.7 Mbit/s for online play</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="specs-table">
+        <h3><span data-lang="ru">Сервер</span><span data-lang="en">Server</span></h3>
+        <table>
+          <tbody>
+            <tr><th><span data-lang="ru">ОС</span><span data-lang="en">OS</span></th>
+                <td>Linux x64 / Windows</td></tr>
+            <tr><th><span data-lang="ru">Процессор</span><span data-lang="en">CPU</span></th>
+                <td><span data-lang="ru">1 vCPU на 8–10 игроков</span><span data-lang="en">1 vCPU per 8–10 players</span></td></tr>
+            <tr><th><span data-lang="ru">Память</span><span data-lang="en">RAM</span></th>
+                <td><span data-lang="ru">256 МБ</span><span data-lang="en">256 MB</span></td></tr>
+            <tr><th><span data-lang="ru">Канал</span><span data-lang="en">Bandwidth</span></th>
+                <td><span data-lang="ru">10 Мбит/с на 32 игрока</span><span data-lang="en">10 Mbit/s for 32 players</span></td></tr>
+            <tr><th><span data-lang="ru">Порт</span><span data-lang="en">Port</span></th>
+                <td><span data-lang="ru">UDP 7777 (настраивается)</span><span data-lang="en">UDP 7777 (configurable)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW TO PLAY ================= -->
+  <section id="howto" class="section">
+    <h2><span data-lang="ru">Как играть</span><span data-lang="en">How to play</span></h2>
+
+    <ol class="steps">
+      <li>
+        <h3><span data-lang="ru">Скачайте архив</span><span data-lang="en">Get the archive</span></h3>
+        <p><span data-lang="ru">Около 22 МБ. Внутри — готовая сборка и все ресурсы, ставить ничего не нужно.</span><span data-lang="en">About 22 MB, containing the build and all assets. Nothing to install.</span></p>
+      </li>
+      <li>
+        <h3><span data-lang="ru">Распакуйте в любую папку</span><span data-lang="en">Unzip anywhere</span></h3>
+        <p><span data-lang="ru">Запустите <code>Burmaldoom</code> (Windows) или <code>./Burmaldoom</code> (Linux, macOS). Настройки сохранятся в <code>~/.config/Burmaldoom</code>.</span><span data-lang="en">Run <code>Burmaldoom.exe</code> or <code>./Burmaldoom</code>. Settings go to <code>~/.config/Burmaldoom</code>.</span></p>
+      </li>
+      <li>
+        <h3><span data-lang="ru">Подключитесь к серверу</span><span data-lang="en">Connect to a server</span></h3>
+        <p><span data-lang="ru">В меню «Играть» введите IP друга или свой. Нажимайте по карте — и в бой. Клавиша <code>Tab</code> — таблица игроков, <code>Esc</code> — меню.</span><span data-lang="en">Enter a friend's IP (or your own) in the Play menu. <code>Tab</code> shows the scoreboard, <code>Esc</code> opens the menu.</span></p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= SERVER ================= -->
+  <section id="server" class="section">
+    <h2><span data-lang="ru">Свой сервер за минуту</span><span data-lang="en">Host a server in a minute</span></h2>
+    <p class="section-lead">
+      <span data-lang="ru">Нужен Linux-VPS с одним ядром. Откройте UDP 7777 и запустите бинарник:</span>
+      <span data-lang="en">All you need is a single-core Linux VPS. Open UDP 7777 and start the binary:</span>
+    </p>
+
+<pre><code>./BurmaldoomServer --port 7777 --rotation arena_01,arena_02 --rotation-seconds 600</code></pre>
+
+    <div class="cards cards-2">
+      <article class="card">
+        <h3><span data-lang="ru">Ротация и логи</span><span data-lang="en">Rotation and logs</span></h3>
+        <p><span data-lang="ru"><code>--maps</code> задаёт файл со списком карт, <code>--log-level trace|info|warn|error</code> — подробность логов, <code>--log-file путь</code> — куда писать.</span><span data-lang="en"><code>--maps</code> points to the map list, <code>--log-level trace|info|warn|error</code> controls verbosity, <code>--log-file path</code> sets the log destination.</span></p>
+      </article>
+      <article class="card">
+        <h3><span data-lang="ru">Автозапуск</span><span data-lang="en">Run as a service</span></h3>
+        <p><span data-lang="ru">Готовый systemd-юнит кладётся рядом с сервером: <code>systemctl enable --now burmaldoom@server</code>. После падения сервер поднимется сам.</span><span data-lang="en">A ready-made systemd unit ships next to the server: <code>systemctl enable --now burmaldoom@server</code>. It restarts itself after a crash.</span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= DOWNLOAD ================= -->
+  <section id="download" class="section">
+    <div class="download-card">
+      <h2><span data-lang="ru">Загрузка</span><span data-lang="en">Download</span></h2>
+      <p class="download-note">
+        <span data-lang="ru">Сборка 1.0.0 готовится к публикации. Хотите узнать о ней первым — заходите в сообщество.</span>
+        <span data-lang="en">Build 1.0.0 is being prepared for release. Want to know first? Join the community.</span>
+      </p>
+
+      <!--
+        ЗАМЕНИТЬ: когда zip будет выложен (в этом репозитории или на itch.io),
+        замените блок .download-note на ссылку вида:
+          <a class="btn btn-primary btn-lg" href="burmaldoom-1.0.0.zip" download>Скачать · 22 МБ</a>
+      -->
+      <div class="hero-buttons">
+        <!-- ЗАМЕНИТЬ: ссылки на Discord и Telegram -->
+        <a class="btn btn-primary btn-lg" href="#" rel="noopener" data-placeholder="discord">Discord</a>
+        <a class="btn btn-lg" href="#" rel="noopener" data-placeholder="telegram">Telegram</a>
+      </div>
+      <p class="download-fine">
+        <span data-lang="ru">Windows 10+ · Linux (glibc 2.36+) · macOS 11+. Архив, установщика нет.</span>
+        <span data-lang="en">Windows 10+ · Linux (glibc 2.36+) · macOS 11+. Archive only, no installer.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= ROADMAP ================= -->
+  <section id="roadmap" class="section">
+    <h2><span data-lang="ru">Что дальше</span><span data-lang="en">What's next</span></h2>
+    <ul class="roadmap">
+      <li>
+        <span class="tag tag-wip"><span data-lang="ru">в работе</span><span data-lang="en">in progress</span></span>
+        <span data-lang="ru">Баны по IP и модерация сервера</span><span data-lang="en">IP bans and server moderation</span>
+      </li>
+      <li>
+        <span class="tag"><span data-lang="ru">план</span><span data-lang="en">planned</span></span>
+        <span data-lang="ru">Список серверов в клиенте вместо ручного ввода IP</span><span data-lang="en">Server browser instead of typing an IP</span>
+      </li>
+      <li>
+        <span class="tag"><span data-lang="ru">план</span><span data-lang="en">planned</span></span>
+        <span data-lang="ru">Демо в браузере (WebAssembly) — играть без скачивания</span><span data-lang="en">Browser demo (WebAssembly) — play without downloading</span>
+      </li>
+      <li>
+        <span class="tag tag-done"><span data-lang="ru">постоянно</span><span data-lang="en">ongoing</span></span>
+        <span data-lang="ru">Новые карты, оружие и звук</span><span data-lang="en">New maps, weapons and sound</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ================= SUPPORT ================= -->
+  <section id="support" class="section">
+    <h2><span data-lang="ru">Поддержать проект</span><span data-lang="en">Support the project</span></h2>
+    <p class="section-lead">
+      <span data-lang="ru">Игра бесплатная и без рекламы. Донат идёт на серверы, музыку и новые карты. Если не можете — просто играйте и рассказывайте друзьям.</span>
+      <span data-lang="en">The game is free and ad-free. Donations pay for servers, music and new maps. Can't chip in? Just play and tell your friends.</span>
+    </p>
+
+    <div class="support-buttons">
+      <!--
+        ЗАМЕНИТЬ: ваш ник на Boosty.
+        Было: https://boosty.to/YOUR_NICK  ->  https://boosty.to/ваш_ник
+      -->
+      <a class="btn btn-boosty btn-lg" href="https://boosty.to/YOUR_NICK" rel="noopener" target="_blank">
+        <span aria-hidden="true">♥</span>
+        <span data-lang="ru">Поддержать на Boosty</span><span data-lang="en">Support on Boosty</span>
+      </a>
+      <!-- ЗАМЕНИТЬ: ссылки на сообщества -->
+      <a class="btn btn-lg" href="#" rel="noopener" data-placeholder="discord">Discord</a>
+      <a class="btn btn-lg" href="#" rel="noopener" data-placeholder="telegram">Telegram</a>
+    </div>
+
+    <p class="support-mail">
+      <span data-lang="ru">Идеи и баги: <a href="mailto:kir2138@proton.me">kir2138@proton.me</a></span>
+      <span data-lang="en">Ideas and bugs: <a href="mailto:kir2138@proton.me">kir2138@proton.me</a></span>
+    </p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <strong>BURMALDOOM</strong>
+      <p><span data-lang="ru">© 2026 KIR. Сделано на raylib, Bullet, Lua, ENet и Dear ImGui.</span><span data-lang="en">© 2026 KIR. Built on raylib, Bullet, Lua, ENet and Dear ImGui.</span></p>
+    </div>
+    <nav class="footer-nav">
+      <a href="#features"><span data-lang="ru">Возможности</span><span data-lang="en">Features</span></a>
+      <a href="#specs"><span data-lang="ru">Требования</span><span data-lang="en">Requirements</span></a>
+      <a href="#server"><span data-lang="ru">Сервер</span><span data-lang="en">Server</span></a>
+      <a href="#support"><span data-lang="ru">Поддержать</span><span data-lang="en">Support</span></a>
+    </nav>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

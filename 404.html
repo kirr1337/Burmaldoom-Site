@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — BURMALDOOM</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.png" sizes="64x64">
+<link rel="stylesheet" href="style.css">
+<style>
+  .lost { min-height: 78vh; display: grid; place-items: center; text-align: center; padding: 40px 20px; }
+  .lost h1 { font-size: clamp(56px, 14vw, 128px); margin: 0; color: var(--accent); letter-spacing: -0.03em; }
+  .lost p { color: var(--muted); max-width: 460px; margin: 0 auto 28px; }
+</style>
+</head>
+<body>
+<main class="lost">
+  <div>
+    <h1>404</h1>
+    <p>
+      <span data-lang="ru">Такой страницы нет. Возможно, карта ротировалась без предупреждения.</span>
+      <span data-lang="en">No such page. The map may have rotated without warning.</span>
+    </p>
+    <a class="btn btn-primary btn-lg" href="./">
+      <span data-lang="ru">На главную</span><span data-lang="en">Back to home</span>
+    </a>
+    <p style="margin-top:26px;font-size:14px">
+      <a href="#" id="lang-switch-404">EN</a>
+    </p>
+  </div>
+</main>
+<script src="app.js"></script>
+<script>
+  document.getElementById('lang-switch-404').addEventListener('click', function (e) {
+    e.preventDefault();
+    var html = document.documentElement;
+    var next = html.getAttribute('data-lang') === 'ru' ? 'en' : 'ru';
+    html.setAttribute('data-lang', next);
+    html.setAttribute('lang', next);
+    this.textContent = next === 'ru' ? 'EN' : 'RU';
+    try { localStorage.setItem('burmaldoom-lang', next); } catch (err) {}
+  });
+</script>
+</body>
+</html>
