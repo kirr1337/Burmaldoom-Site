@@ -77,7 +77,6 @@ html[data-lang="en"] [data-lang="ru"] { display: none !important; }
   flex-shrink: 0;
 }
 .brand:hover { text-decoration: none; color: var(--accent); }
-.brand img { border-radius: 8px; }
 
 .nav {
   display: flex;
