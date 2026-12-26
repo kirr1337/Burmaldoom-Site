@@ -106,12 +106,10 @@ html[data-lang="en"] [data-lang="ru"] { display: none !important; }
   font-weight: 600;
   line-height: 1;
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .btn:hover {
   text-decoration: none;
   transform: translateY(-1px);
-  border-color: var(--accent);
   color: var(--text);
 }
 .btn:active { transform: translateY(0); }
@@ -121,9 +119,7 @@ html[data-lang="en"] [data-lang="ru"] { display: none !important; }
 
 .btn-primary {
   background: var(--accent);
-  border-color: var(--accent);
   color: #17130a;
-  box-shadow: 0 10px 30px rgba(242, 179, 61, 0.22);
 }
 .btn-primary:hover { background: #ffc757; border-color: #ffc757; color: #17130a; }
 
